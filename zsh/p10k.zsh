@@ -386,41 +386,32 @@
       return
     fi
 
-    # 统一为 Gruvbox 米白色前景
-    local       meta='%F{#fbf1c7}'
-    local      clean='%F{#fbf1c7}'
-    local   modified='%F{#fbf1c7}'
-    local  untracked='%F{#fbf1c7}'
-    local conflicted='%F{#fbf1c7}'
-
+    local fg='%F{#fbf1c7}'
     local res
+
+    # 分支名 / Tag / Commit
     if [[ -n $VCS_STATUS_LOCAL_BRANCH ]]; then
       local branch=${(V)VCS_STATUS_LOCAL_BRANCH}
       (( $#branch > 32 )) && branch[13,-13]="…"
-      res+="${clean}${(g::)POWERLEVEL9K_VCS_BRANCH_ICON}${branch//\%/%%}"
+      res+="${fg}${(g::)POWERLEVEL9K_VCS_BRANCH_ICON}${branch//\%/%%}"
     elif [[ -n $VCS_STATUS_TAG ]]; then
       local tag=${(V)VCS_STATUS_TAG}
       (( $#tag > 32 )) && tag[13,-13]="…"
-      res+="${meta}#${clean}${tag//\%/%%}"
+      res+="${fg}#${tag//\%/%%}"
     else
-      res+="${meta}@${clean}${VCS_STATUS_COMMIT[1,8]}"
+      res+="${fg}@${VCS_STATUS_COMMIT[1,8]}"
     fi
 
-    # 有合并冲突时显示 ~
-    (( VCS_STATUS_NUM_CONFLICTED )) && res+=" ${conflicted}~"
-
-    # 有任意暂存、修改或未追踪文件时，统一只显示一个 *
-    if (( VCS_STATUS_NUM_STAGED || VCS_STATUS_NUM_UNSTAGED || VCS_STATUS_NUM_UNTRACKED )); then
-      res+=" ${modified}*"
-    fi
-
-    # 领先/落后远程只显示箭头不显示数字（如完全不需要，注释下面两行）
-    (( VCS_STATUS_COMMITS_BEHIND )) && res+=" ${clean}⇣"
-    (( VCS_STATUS_COMMITS_AHEAD  )) && res+=" ${clean}⇡"
+    # 直白状态标签
+    (( VCS_STATUS_NUM_CONFLICTED )) && res+=" ${fg}[冲突]"
+    (( VCS_STATUS_NUM_UNSTAGED || VCS_STATUS_NUM_UNTRACKED )) && res+=" ${fg}[未add]"
+    (( VCS_STATUS_NUM_STAGED )) && res+=" ${fg}[待commit]"
+    (( VCS_STATUS_COMMITS_AHEAD )) && res+=" ${fg}[未push]"
+    (( VCS_STATUS_COMMITS_BEHIND )) && res+=" ${fg}[需pull]"
 
     typeset -g my_git_format=$res
-
   }
+
   functions -M my_git_formatter 2>/dev/null
 
   # Don't count the number of unstaged, untracked and conflicted files in Git repositories with
@@ -476,7 +467,7 @@
   # Status when it's just an error code (e.g., '1'). No need to show it if prompt_char is enabled as
   # it will signify error by turning red.
   typeset -g POWERLEVEL9K_STATUS_ERROR=true
-  typeset -g POWERLEVEL9K_STATUS_ERROR_VISUAL_IDENTIFIER_EXPANSION='err'
+  typeset -g POWERLEVEL9K_STATUS_ERROR_VISUAL_IDENTIFIER_EXPANSION='✘'
   typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND=3
   typeset -g POWERLEVEL9K_STATUS_ERROR_BACKGROUND=1
 
@@ -484,14 +475,14 @@
   typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL=true
   # Use terse signal names: "INT" instead of "SIGINT(2)".
   typeset -g POWERLEVEL9K_STATUS_VERBOSE_SIGNAME=false
-  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_VISUAL_IDENTIFIER_EXPANSION=
+  typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_VISUAL_IDENTIFIER_EXPANSION='✘'
   typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND=3
   typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_BACKGROUND=1
 
   # Status when some part of a pipe command fails and the overall exit status is also non-zero.
   # It may look like this: 1|0.
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE=true
-  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_VISUAL_IDENTIFIER_EXPANSION='err'
+  typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_VISUAL_IDENTIFIER_EXPANSION='✘'
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND=3
   typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_BACKGROUND=1
 
@@ -1808,8 +1799,8 @@
 
 # 4. Git 模块背景（青绿）
   typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND='#689d6a'
-  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#689d6a'
-  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#689d6a'
+  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND='#458588'
+  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND='#458588'
   typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND='#cc241d'
   typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND='#665c54'
   typeset -g POWERLEVEL9K_VCS_VISUAL_IDENTIFIER_COLOR="$_gb_fg"

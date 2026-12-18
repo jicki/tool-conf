@@ -403,11 +403,11 @@
     fi
 
     # 直白状态标签
-    (( VCS_STATUS_NUM_CONFLICTED )) && res+=" ${fg}[冲突]"
-    (( VCS_STATUS_NUM_UNSTAGED || VCS_STATUS_NUM_UNTRACKED )) && res+=" ${fg}[未add]"
-    (( VCS_STATUS_NUM_STAGED )) && res+=" ${fg}[待commit]"
-    (( VCS_STATUS_COMMITS_AHEAD )) && res+=" ${fg}[未push]"
-    (( VCS_STATUS_COMMITS_BEHIND )) && res+=" ${fg}[需pull]"
+    (( VCS_STATUS_NUM_CONFLICTED )) && res+=" ${fg}[Conflict]"
+    (( VCS_STATUS_NUM_UNSTAGED || VCS_STATUS_NUM_UNTRACKED )) && res+=" ${fg}[Add]"
+    (( VCS_STATUS_NUM_STAGED )) && res+=" ${fg}[Commit]"
+    (( VCS_STATUS_COMMITS_AHEAD )) && res+=" ${fg}[Push]"
+    (( VCS_STATUS_COMMITS_BEHIND )) && res+=" ${fg}[Pull]"
 
     typeset -g my_git_format=$res
   }

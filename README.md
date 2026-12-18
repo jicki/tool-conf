@@ -37,29 +37,25 @@ brew install --cask ghostty
 Cmd+Shift+,
 ```
 
-## 安装 starship
+* 安装 Powerlevel10k 
+
+  - Oh My Zsh 
 
 ```shell
-brew install starship
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
 ```
 
-* 取消 .zshrc 配置文件中的 oh-my-zsh 的主题
+  - 修改 ~/.zshrc
 
 ```shell
-# 禁用 oh-my-zsh 自带 theme
-ZSH_THEME=""
+# 添加主题
+ZSH_THEME="powerlevel10k/powerlevel10k"
 ```
 
-* 添加 starship 加载
+  - 将 p10k.zsh 覆盖到配置
+
 
 ```shell
-# Starship 作为最终 Prompt，放在 .zshrc 末尾
-eval "$(starship init zsh)"
+cp p10k.zsh ~/.p10k.zsh
+
 ```
-
-* 加载 zshrc
-
-```shell
-source ~/.zshrc
-```
-
